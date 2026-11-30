@@ -2,7 +2,7 @@
 
 ## OrderStatus
 
-An enum of the valid states an order can be in. Defined in `src/domain/order.py`.
+An enum of the valid states an order can be in. Defined in `src/orders/domain/order.py`.
 
 | Value       | Meaning                          |
 |-------------|----------------------------------|
@@ -17,7 +17,7 @@ An enum of the valid states an order can be in. Defined in `src/domain/order.py`
 
 ### Terminal statuses
 
-`TERMINAL_STATUSES` in `src/domain/state_machine.py` defines which statuses are final:
+`TERMINAL_STATUSES` in `src/orders/domain/state_machine.py` defines which statuses are final:
 
 ```python
 TERMINAL_STATUSES = frozenset({OrderStatus.CANCELLED, OrderStatus.DELIVERED})
@@ -27,7 +27,7 @@ An order in a terminal status cannot be updated — `Order.transition_to()` rais
 
 ## OrderItem
 
-A line item within an order. Defined as a Python dataclass in `src/domain/order.py`.
+A line item within an order. Defined as a Python dataclass in `src/orders/domain/order.py`.
 
 | Field          | Type    | Notes                    |
 |----------------|---------|--------------------------|
@@ -37,7 +37,7 @@ A line item within an order. Defined as a Python dataclass in `src/domain/order.
 
 ## Order
 
-The core domain object. Defined as a Python dataclass in `src/domain/order.py`.
+The core domain object. Defined as a Python dataclass in `src/orders/domain/order.py`.
 
 | Field           | Type              | Notes                                      |
 |-----------------|-------------------|--------------------------------------------|
@@ -79,11 +79,11 @@ Indexed on `status` and `created_at`.
 | `quantity`     | `INTEGER`      |                                    |
 | `unit_price`   | `NUMERIC(10,2)`|                                    |
 
-ORM models are defined in `src/infrastructure/db/models.py`. The repository in `src/infrastructure/db/repositories/order_repository.py` translates between these models and the domain `Order` / `OrderItem` dataclasses.
+ORM models are defined in `src/orders/infrastructure/db/models.py`. The repository in `src/orders/infrastructure/db/repositories/order_repository.py` translates between these models and the domain `Order` / `OrderItem` dataclasses.
 
 ## API Schemas
 
-Pydantic models in `src/api/schemas.py` that represent orders at the HTTP boundary.
+Pydantic models in `src/orders/api/schemas.py` that represent orders at the HTTP boundary.
 
 | Schema            | Used for                               |
 |-------------------|----------------------------------------|

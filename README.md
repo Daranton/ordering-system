@@ -124,7 +124,7 @@ python -m cli.main update 3f2a1b4c-8e9d-4f0a-b1c2-d3e4f5a6b7c8 shipped
 
 ## Project structure
 
-Two bounded contexts, `orders` and `auth`, each with the same layered layout.
+Two bounded contexts, `orders` and `auth`, each with the same layered layout. Only `orders` is implemented. `auth` is a placeholder for a future service: it has a user model and repository, and its API only serves `GET /health`. There's no registration, login or token handling, and the orders API isn't protected.
 
 ```
 ordering-system/
@@ -149,7 +149,7 @@ ordering-system/
 │   │   │   └── schemas.py                  # Pydantic request/response schemas
 │   │   ├── alembic/                        # Orders migrations (alembic.ini)
 │   │   └── config.py                       # DATABASE_URL from environment
-│   └── auth/                               # Auth service scaffold, same layout
+│   └── auth/                               # Placeholder, not built yet (see above)
 │       ├── domain/                         # User, UserRepositoryProtocol
 │       ├── infrastructure/db/              # UserModel, UserRepository
 │       ├── api/                            # FastAPI app with GET /health
